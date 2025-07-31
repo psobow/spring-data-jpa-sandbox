@@ -16,9 +16,16 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @SuperBuilder
 @Entity
-@Inheritance(strategy = InheritanceType.JOINED)
+@Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
 /*
-In this strategy default pkey in child class will be also a fkey to resource entity
+In this strategy every entity will have its own table with all attributes from supper class
+
+- When we want to querry the base class resource select * from resource, but we have one issue in the background when
+we querry the base class it will also return all the subclass records by using a union statement. it happens no matter
+which strategy we use.
+
+- we can no longer use identity key generation method
+
  */
 public class Resource {
     
