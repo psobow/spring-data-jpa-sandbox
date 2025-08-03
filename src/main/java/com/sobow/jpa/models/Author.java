@@ -47,7 +47,7 @@ public class Author extends BaseEntity {
     private int age;
     
     // relation
-    @ManyToMany(mappedBy = "authors", fetch = FetchType.LAZY)
+    @ManyToMany(mappedBy = "authors", fetch = FetchType.EAGER)
     private List<Course> courses;
     
 
