@@ -2,7 +2,7 @@ package com.sobow.jpa;
 
 import com.github.javafaker.Faker;
 import com.sobow.jpa.models.Author;
-import com.sobow.jpa.models.Video;
+import jakarta.transaction.Transactional;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -22,6 +22,7 @@ public class JpaApplication implements CommandLineRunner {
         SpringApplication.run(JpaApplication.class, args);
     }
     
+    @Transactional // Tworzy kontekst transakcji i utrzymuje sesję Hibernate’a otwartą na czas działania metody.
     @Override
     public void run(String... args) throws Exception {
         Faker faker = new Faker();
@@ -36,11 +37,6 @@ public class JpaApplication implements CommandLineRunner {
             authorRepository.save(author);
         }
         
-        var video = Video.builder()
-                         .name("abc")
-                         .videoLength(5)
-                         .build();
-        
-        videoRepository.save(video);
+        authorRepository.findAllByAgeGreaterOrEqualThan(40).forEach(System.out::println);
     }
 }

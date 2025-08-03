@@ -2,7 +2,9 @@ package com.sobow.jpa.models;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.NamedQuery;
 import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -16,6 +18,15 @@ import lombok.experimental.SuperBuilder;
 @AllArgsConstructor
 @SuperBuilder
 @Entity
+@NamedQuery(
+    name = "Author.findAllByAgeGreaterOrEqualThan",
+    query = "SELECT a FROM Author a WHERE a.age >= :age"
+)
+// we have lazy loading on courses, so we may encounter LazyInitializationException
+// we can create JPQL with LEFT JOIN FETCH like this in Repository
+// @Query("SELECT a FROM Author a LEFT JOIN FETCH a.courses WHERE a.age >= :age")
+// List<Author> findAllByAgeGreaterOrEqualThan(int age);
+
 public class Author extends BaseEntity {
     
     /*
@@ -36,9 +47,8 @@ public class Author extends BaseEntity {
     private int age;
     
     // relation
-    @ManyToMany(mappedBy = "authors")
+    @ManyToMany(mappedBy = "authors", fetch = FetchType.LAZY)
     private List<Course> courses;
-    
     
 
 }
